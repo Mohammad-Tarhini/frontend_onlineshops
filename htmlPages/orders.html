@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders from API</title>
+  <style>
+    table {
+      width: 80%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background: #3498db;
+      color: white;
+    }
+    tr:hover {
+      background: #f1f1f1;
+      cursor: pointer;
+    }
+    .items-row {
+      display: none;
+      background: #fafafa;
+    }
+    .items-row td {
+      padding: 0;
+    }
+    .show {
+      display: table-row;
+    }
+    .inner-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .inner-table th, .inner-table td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+    .inner-table th {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center">Orders</h2>
+
+<table id="ordersTable">
+  <tr>
+    <th>Order ID</th>
+    <th>Customer</th>
+    <th>Total</th>
+  </tr>
+</table>
+
+<script>
+
+    const clienttoken=sessionStorage.getItem("clienttoken");
+    const shopownertoken=sessionStorage.getItem("shopownertoken");
+    const deliverytoken=sessionStorage.getItem("deliverytoken");
+    const admintoken=sessionStorage.getItem("admintoken");
+
+async function fetchOrders(){
+    
+    let url;
+    let token;
+    if(shopownertoken !=null ){
+        url=`https://localhost:44364/api/order/getordersforshop`;
+        token=shopownertoken;
+    }
+    else if(deliverytoken !=null){
+      url=`https://localhost:44364/api/order/getordersfordelivery`;
+      token=deliverytoken
+    }
+    try{
+    const response= fetch(url,{
+      method:"Get",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer"+token
+      }
+    });
+    
+    if(!response.ok){
+         throw new Error(`HTTP error status: ${response.status}`);
+
+    }
+    const orders = await response.json();
+    return Array.isArray(orders) ? orders : [];
+
+    }catch(error){
+     console.error("Error loading products:", error);
+     return [];
+    }
+
+}
+
+async function fetchOrderItems(orderid){
+   let url;
+   let token;
+   if(shopownertoken !=null){
+    token=shopownertoken;
+   }else if(deliverytoken !=null){
+    token=deliverytoken;
+   }else if(admintoken){
+    token=admintoken;
+   }
+    url=`https://localhost:44364/api/order/getitemsoforder?orderid=${orderid}`;
+    try{
+    const response=await fetch(url,{
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer"+token
+      }
+    });
+    if(!response.ok){
+         throw new Error(`HTTP error status: ${response.status}`);
+    }
+    const items = await response.json();
+    return Array.isArray(items) ? items : [];
+
+}catch(error){
+    console.error("Error loading items:",error)
+
+}
+
+}
+
+// Load orders on page
+async function loadOrders() {
+  const orders = await fetchOrders();
+  const table = document.getElementById("ordersTable");
+
+  orders.forEach(order => {
+    // Main order row
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${order.orderId}</td>
+      <td>${order.customer}</td>
+      <td>$${order.total}</td>
+    `;
+    row.onclick = () => toggleItems(order.orderId);
+    table.appendChild(row);
+
+    // Hidden row for items
+    const itemsRow = document.createElement("tr");
+    itemsRow.id = "items-" + order.orderId;
+    itemsRow.classList.add("items-row");
+    itemsRow.innerHTML = `<td colspan="3"><div id="items-container-${order.orderId}">Loading...</div></td>`;
+    table.appendChild(itemsRow);
+  });
+}
+
+// Toggle items when clicking on a row
+async function toggleItems(orderId) {
+  const row = document.getElementById("items-" + orderId);
+  const container = document.getElementById("items-container-" + orderId);
+
+  if (row.classList.contains("show")) {
+    // Hide if already open
+    row.classList.remove("show");
+  } else {
+    // Show row
+    row.classList.add("show");
+
+    // Fetch items from API
+    const items = await fetchOrderItems(orderId);
+
+    // Render inner table
+    container.innerHTML = `
+      <table class="inner-table">
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+        </tr>
+        ${items.map(i => `
+          <tr>
+            <td>${i.name}</td>
+            <td>${i.qty}</td>
+            <td>$${i.price}</td>
+          </tr>
+        `).join("")}
+      </table>
+    `;
+  }
+}
+
+// Load on page start
+loadOrders();
+</script>
+
+</body>
+</html>

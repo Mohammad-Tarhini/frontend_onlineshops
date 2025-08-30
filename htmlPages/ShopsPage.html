@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shops page </title>
+    <link rel="stylesheet" href="../stylee.css">
+</head>
+<body>
+     <div class="header">
+       <a href="#" class="header_items"  id="shops"> shops</a>
+       <a href="#" class="header_items" id="products"  > Products</a>
+       <a href="#" class="header_items"  id="" > About us</a>
+
+
+      <div class="dropdown">
+         <button class="dropbtn">Registeration</button>
+         <div class="dropdown-content">
+           <a href="#" id="btnregisterclient">client</a>
+           <a href="#" id="btnregistershopowner">shopowner</a>
+           <a href="#" id="btnregisterdeliveryperson">delivery person</a>
+           <a href="#" id="btnregisterdeliveryagent">delivery agent</a>
+         </div>
+      </div>
+
+         <div class="dropdown">
+             <button class="dropbtn">Login</button>
+             <div class="dropdown-content">
+               <a href="#" id="btnloginclient">client</a>
+               <a href="#" id="btnloginshopowner">shopowner</a>
+               <a href="#" id="btnlogindeliveryperson">delivery person</a>
+               <a href="#" id="btnlogindeliveryagent">delivery agent</a>
+              </div>
+         </div>
+         <div class="dropbtn dropdown">logout</div>
+</div>
+       
+
+     </div>
+   
+    <div class="container">
+    <div class="sidebar" id="sidebar">
+        
+       <div class="sidebar_item" id="btncarts">carts</div>
+        <div class="sidebar_item" id="btnorders"> orders </div>
+        <div class="sidebar_item" id="btnpayment">payment</div>
+        <div class="sidebar_item" id="btnmessage">message</div>
+
+
+        
+
+
+    </div>
+    <div class="subcontainer">
+         <div class="searchtextboxes"> 
+          <input type="text" placeholder="search by shop name " id="searchbyname"  class="searchtextbox " > 
+          <input type="text" placeholder="search by shop type" id="searchbytype" class="searchtextbox " >
+          <input type="text" placeholder="search by shop type" id="searchbycategory" class="searchtextbox " >
+          </div>
+    <div class="maincontent" id="shopscontainer">
+
+    </div>
+    </div>
+    </div>
+
+
+
+</body>
+<script src="../scripts/shop.js"></script>
+<script src="../scripts/sidebar.js"></script>
+
+</html>

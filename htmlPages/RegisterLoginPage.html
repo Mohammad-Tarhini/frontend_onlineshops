@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delivery Person Form</title>
+  <link rel="stylesheet" href="../style/registerstyle.css" >
+  
+</head>
+<body>
+
+  <h2>Registeration </h2>
+   <div class="dropdown ">
+         <button class="dropbtn">Registeration </button>
+         <div class="dropdown-content">
+           <a href="#" id="registerclient">client</a>
+           <a href="#" id="registershopowner">shopowner</a>
+           <a href="#" id="registerdeliveryperson">delivery person</a>
+           <a href="#" id="registerdeliveryagent">delivery Agent</a>
+           
+         </div>
+      </div>
+      <div class="dropdown ">
+         <button class="dropbtn">Login </button>
+         <div class="dropdown-content">
+           <a href="#" id="loginclient">client</a>
+           <a href="#" id="loginshopowner">shopowner</a>
+           <a href="#" id="logindeliveryperson">delivery person</a>
+           <a href="#" id="logindeliveryagent">delivery Agent</a>
+           
+         </div>
+      </div>
+
+  <form id="deliveryForm">
+
+    <!-- Person Info -->
+     <h1 class="title" id="title"></h1>
+    <fieldset id="personalinfo">
+      <legend>Person Information</legend>
+      <label id="lblfirstname">First Name</label>
+      <input type="text" id="txtfirst_name" name="first_name" required>
+
+      <label id="lbllast_name">Last Name</label>
+      <input type="text" id="txtLast_name" name="last_name" >
+
+      <label>Phone</label>
+      <input type="number" id="phonenumber" name="phonenumber" required>
+
+      <label>Email</label>
+      <input type="email" id="Email" name="email">
+
+      <label>password</label>
+      <input type="password" id="password" name="password">
+
+    
+
+    <!-- Provider Info -->
+    <fieldset id="deliverproviderinfo">
+      <legend>Delivery Provider Information</legend>
+
+      <label>Notes</label>
+      <textarea id="noteText" name="note_text"></textarea>
+
+    
+
+     <div class="dropdown" id="regionDropdown">
+  <div class="dropbtn " >Select Regions</div>
+  <div class="dropdown-content">
+    <label><input type="checkbox" name="regions" value="Beirut"> Beirut</label>
+    <label><input type="checkbox" name="regions" value="Tripoli"> Tripoli</label>
+    <label><input type="checkbox" name="regions" value="Sidon"> Sidon</label>
+  </div>
+</div>
+
+     
+
+      <h4>Working Hours</h4>
+      <table id="workHoursTable">
+        <thead>
+          <tr>
+            <th>Weekday</th>
+            <th>Open</th>
+            <th>Close</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" onclick="addWorkHour()">Add Work Hour</button>
+    </fieldset>
+
+    <button type="submit" id="submitform">Submit</button>
+  </form>
+
+
+  <pre id="output"></pre>
+<script src="../scripts/RegisterLogin.js"></script>
+  
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart Dropdown</title>
+  <style>
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      cursor: pointer;
+      margin: 5px 0;
+      padding: 5px;
+      background: #f2f2f2;
+      border-radius: 5px;
+    }
+
+    .nested {
+      display: none; /* hidden by default */
+      margin-left: 20px;
+    }
+
+    .active {
+      display: block; /* show when active */
+    }
+  </style>
+</head>
+<body>
+  <ul>
+    <li onclick="toggleList(this)">Cart
+      <ul class="nested">
+        <li onclick="toggleList( this)">Cart 1
+          <ul class="nested">
+            <li>Item A</li>
+            <li>Item B</li>
+          </ul>
+        </li>
+        <li onclick="toggleList( this)">Cart 2
+          <ul class="nested">
+            <li>Item X</li>
+            <li>Item Y</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <script>
+    function toggleList( element) {
+      // prevent parent <li> from also toggling
+      if (event) event.stopPropagation();
+
+      let nestedList = element.querySelector(".nested");
+      if (nestedList) {
+        nestedList.classList.toggle("active");
+      }
+    }
+  </script>
+</body>
+</html>
